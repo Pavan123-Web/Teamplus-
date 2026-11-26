@@ -1,0 +1,1084 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-app: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-header: #F1F5F9;
+    --border-app: #E2E8F0;
+    --text-app: #0F172A;
+    --text-muted: #64748B;
+  }
+
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* 1. Deep Navy (Midnight Sapphire) */
+  body.theme-deep-navy,
+  .theme-deep-navy body {
+    background-color: #0B0F19;
+    color: #F8FAFC;
+  }
+
+  /* 2. Forest Emerald (Emerald Matrix) */
+  body.theme-forest-emerald,
+  .theme-forest-emerald body {
+    background-color: #09120E;
+    color: #F0FDF4;
+  }
+
+  /* 3. Cyber Violet */
+  body.theme-cyber-violet,
+  .theme-cyber-violet body {
+    background-color: #0B0813;
+    color: #FAF5FF;
+  }
+
+  /* 4. Crimson Nebula */
+  body.theme-crimson-nebula,
+  .theme-crimson-nebula body {
+    background-color: #121014;
+    color: #FFF1F2;
+  }
+
+  /* 5. Nordic Frost */
+  body.theme-nordic-frost,
+  .theme-nordic-frost body {
+    background-color: #F0F9FF;
+    color: #0C4A6E;
+  }
+}
+
+/* Apple iOS / iPadOS Safe Area Inset Utilities (outside @layer base so utilities never override them) */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+}
+
+.pt-safe-mobile {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+}
+
+@media screen and (min-width: 768px) {
+  .pt-safe-mobile {
+    padding-top: 0px !important;
+  }
+}
+
+.pt-safe-call {
+  padding-top: calc(0.5rem + env(safe-area-inset-top, 0px)) !important;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+}
+
+.pb-safe-offset {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.pb-safe-call {
+  padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.theme-deep-navy ::-webkit-scrollbar-thumb { background: #1E293B; }
+.theme-deep-navy ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+.theme-forest-emerald ::-webkit-scrollbar-thumb { background: #1C382D; }
+.theme-forest-emerald ::-webkit-scrollbar-thumb:hover { background: #2B4E40; }
+
+.theme-cyber-violet ::-webkit-scrollbar-thumb { background: #271B42; }
+.theme-cyber-violet ::-webkit-scrollbar-thumb:hover { background: #402868; }
+
+.theme-crimson-nebula ::-webkit-scrollbar-thumb { background: #342337; }
+.theme-crimson-nebula ::-webkit-scrollbar-thumb:hover { background: #4D3252; }
+
+.theme-nordic-frost ::-webkit-scrollbar-thumb { background: #BAE6FD; }
+.theme-nordic-frost ::-webkit-scrollbar-thumb:hover { background: #7DD3FC; }
+
+/* =========================================================================
+   1. DEEP NAVY THEME (Midnight Sapphire - #0B0F19 / #131C2E / #38BDF8)
+   ========================================================================= */
+.theme-deep-navy .bg-slate-50,
+.theme-deep-navy .bg-slate-50\/90,
+.theme-deep-navy .bg-slate-50\/80,
+.theme-deep-navy .bg-slate-50\/70,
+.theme-deep-navy .bg-slate-50\/60,
+.theme-deep-navy .bg-slate-50\/50,
+.theme-deep-navy .bg-stone-50,
+.theme-deep-navy .bg-\[\#FAF7F2\],
+.theme-deep-navy .bg-\[\#FAF8F5\],
+.theme-deep-navy .bg-\[\#FAF8F4\],
+.theme-deep-navy .bg-\[\#F7F3EA\] {
+  background-color: #0B0F19 !important;
+}
+
+.theme-deep-navy .bg-white,
+.theme-deep-navy .bg-white\/95,
+.theme-deep-navy .bg-white\/90,
+.theme-deep-navy .bg-white\/80,
+.theme-deep-navy .bg-white\/70,
+.theme-deep-navy .bg-white\/60 {
+  background-color: #131C2E !important;
+}
+
+.theme-deep-navy .bg-slate-100,
+.theme-deep-navy .bg-slate-100\/90,
+.theme-deep-navy .bg-slate-100\/80,
+.theme-deep-navy .bg-slate-100\/70,
+.theme-deep-navy .bg-slate-100\/60,
+.theme-deep-navy .bg-slate-200,
+.theme-deep-navy .bg-slate-200\/70,
+.theme-deep-navy .bg-slate-200\/60,
+.theme-deep-navy .bg-stone-100,
+.theme-deep-navy .bg-stone-200\/70,
+.theme-deep-navy .bg-\[\#F4EFE6\],
+.theme-deep-navy .bg-\[\#F4EFE6\]\/60,
+.theme-deep-navy .bg-\[\#F4EFE6\]\/70,
+.theme-deep-navy .bg-\[\#F5EFE6\] {
+  background-color: #1A263E !important;
+}
+
+.theme-deep-navy .bg-indigo-50,
+.theme-deep-navy .bg-indigo-50\/80,
+.theme-deep-navy .bg-indigo-50\/60,
+.theme-deep-navy .bg-indigo-50\/50,
+.theme-deep-navy .bg-indigo-50\/40,
+.theme-deep-navy .bg-indigo-50\/30,
+.theme-deep-navy .bg-indigo-100\/80 {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+.theme-deep-navy .bg-emerald-50,
+.theme-deep-navy .bg-emerald-50\/90,
+.theme-deep-navy .bg-emerald-50\/60,
+.theme-deep-navy .bg-emerald-100,
+.theme-deep-navy .bg-emerald-200\/70 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+.theme-deep-navy .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+.theme-deep-navy .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+
+.theme-deep-navy .from-indigo-50 {
+  --tw-gradient-from: #131C2E var(--tw-gradient-from-position) !important;
+}
+.theme-deep-navy .via-white {
+  --tw-gradient-via: #0F172A var(--tw-gradient-via-position) !important;
+}
+.theme-deep-navy .to-emerald-50\/60 {
+  --tw-gradient-to: #162238 var(--tw-gradient-to-position) !important;
+}
+
+.theme-deep-navy .border-slate-100,
+.theme-deep-navy .border-slate-200,
+.theme-deep-navy .border-slate-200\/80,
+.theme-deep-navy .border-slate-200\/60,
+.theme-deep-navy .border-slate-300,
+.theme-deep-navy .border-stone-200,
+.theme-deep-navy .border-stone-300,
+.theme-deep-navy .border-\[\#E6DFC5\],
+.theme-deep-navy .border-\[\#E6DFC5\]\/80,
+.theme-deep-navy .border-\[\#E6DFC5\]\/60,
+.theme-deep-navy .border-\[\#E6DFC5\]\/40 {
+  border-color: #23324E !important;
+}
+
+.theme-deep-navy .border-indigo-100,
+.theme-deep-navy .border-indigo-200,
+.theme-deep-navy .border-indigo-200\/90,
+.theme-deep-navy .border-indigo-300 {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+.theme-deep-navy .border-emerald-200,
+.theme-deep-navy .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.theme-deep-navy .text-slate-900,
+.theme-deep-navy .text-stone-900,
+.theme-deep-navy .text-\[\#24211D\] {
+  color: #F8FAFC !important;
+}
+
+.theme-deep-navy .text-slate-800,
+.theme-deep-navy .text-stone-800 {
+  color: #E2E8F0 !important;
+}
+
+.theme-deep-navy .text-slate-700,
+.theme-deep-navy .text-stone-700 {
+  color: #CBD5E1 !important;
+}
+
+.theme-deep-navy .text-slate-600,
+.theme-deep-navy .text-stone-600 {
+  color: #94A3B8 !important;
+}
+
+.theme-deep-navy .text-slate-500,
+.theme-deep-navy .text-stone-500 {
+  color: #94A3B8 !important;
+}
+
+.theme-deep-navy .text-slate-400,
+.theme-deep-navy .text-stone-400 {
+  color: #64748B !important;
+}
+
+.theme-deep-navy .text-indigo-900,
+.theme-deep-navy .text-indigo-800,
+.theme-deep-navy .text-indigo-700,
+.theme-deep-navy .text-indigo-600 {
+  color: #7DD3FC !important;
+}
+
+.theme-deep-navy .text-emerald-900,
+.theme-deep-navy .text-emerald-800,
+.theme-deep-navy .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.theme-deep-navy .text-amber-700,
+.theme-deep-navy .text-amber-800 {
+  color: #FCD34D !important;
+}
+
+.theme-deep-navy .text-rose-700,
+.theme-deep-navy .text-rose-800 {
+  color: #FDA4AF !important;
+}
+
+.theme-deep-navy .hover\:bg-slate-50:hover,
+.theme-deep-navy .hover\:bg-slate-100:hover,
+.theme-deep-navy .hover\:bg-slate-200:hover,
+.theme-deep-navy .hover\:bg-slate-200\/70:hover,
+.theme-deep-navy .hover\:bg-slate-200\/60:hover,
+.theme-deep-navy .hover\:bg-stone-100:hover,
+.theme-deep-navy .hover\:bg-stone-200:hover,
+.theme-deep-navy .hover\:bg-white:hover,
+.theme-deep-navy .hover\:bg-\[\#EAE2D0\]:hover,
+.theme-deep-navy .hover\:bg-\[\#F4EFE6\]:hover {
+  background-color: #1E2D4A !important;
+}
+
+.theme-deep-navy .hover\:text-slate-900:hover,
+.theme-deep-navy .hover\:text-slate-800:hover,
+.theme-deep-navy .hover\:text-slate-700:hover {
+  color: #FFFFFF !important;
+}
+
+
+/* =========================================================================
+   2. FOREST EMERALD THEME (Emerald Matrix - #09120E / #11221B / #10B981)
+   ========================================================================= */
+.theme-forest-emerald .bg-slate-50,
+.theme-forest-emerald .bg-slate-50\/90,
+.theme-forest-emerald .bg-slate-50\/80,
+.theme-forest-emerald .bg-slate-50\/70,
+.theme-forest-emerald .bg-slate-50\/60,
+.theme-forest-emerald .bg-slate-50\/50,
+.theme-forest-emerald .bg-stone-50,
+.theme-forest-emerald .bg-\[\#FAF7F2\],
+.theme-forest-emerald .bg-\[\#FAF8F5\],
+.theme-forest-emerald .bg-\[\#FAF8F4\],
+.theme-forest-emerald .bg-\[\#F7F3EA\] {
+  background-color: #09120E !important;
+}
+
+.theme-forest-emerald .bg-white,
+.theme-forest-emerald .bg-white\/95,
+.theme-forest-emerald .bg-white\/90,
+.theme-forest-emerald .bg-white\/80,
+.theme-forest-emerald .bg-white\/70,
+.theme-forest-emerald .bg-white\/60 {
+  background-color: #11221B !important;
+}
+
+.theme-forest-emerald .bg-slate-100,
+.theme-forest-emerald .bg-slate-100\/90,
+.theme-forest-emerald .bg-slate-100\/80,
+.theme-forest-emerald .bg-slate-100\/70,
+.theme-forest-emerald .bg-slate-100\/60,
+.theme-forest-emerald .bg-slate-200,
+.theme-forest-emerald .bg-slate-200\/70,
+.theme-forest-emerald .bg-slate-200\/60,
+.theme-forest-emerald .bg-stone-100,
+.theme-forest-emerald .bg-stone-200\/70,
+.theme-forest-emerald .bg-\[\#F4EFE6\],
+.theme-forest-emerald .bg-\[\#F4EFE6\]\/60,
+.theme-forest-emerald .bg-\[\#F4EFE6\]\/70,
+.theme-forest-emerald .bg-\[\#F5EFE6\] {
+  background-color: #172E24 !important;
+}
+
+.theme-forest-emerald .bg-indigo-50,
+.theme-forest-emerald .bg-indigo-50\/80,
+.theme-forest-emerald .bg-indigo-50\/60,
+.theme-forest-emerald .bg-indigo-50\/50,
+.theme-forest-emerald .bg-indigo-50\/40,
+.theme-forest-emerald .bg-indigo-50\/30,
+.theme-forest-emerald .bg-indigo-100\/80,
+.theme-forest-emerald .bg-emerald-50,
+.theme-forest-emerald .bg-emerald-50\/90,
+.theme-forest-emerald .bg-emerald-50\/60,
+.theme-forest-emerald .bg-emerald-100,
+.theme-forest-emerald .bg-emerald-200\/70 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+.theme-forest-emerald .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+.theme-forest-emerald .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+
+.theme-forest-emerald .from-indigo-50 {
+  --tw-gradient-from: #11221B var(--tw-gradient-from-position) !important;
+}
+.theme-forest-emerald .via-white {
+  --tw-gradient-via: #0D1A14 var(--tw-gradient-via-position) !important;
+}
+.theme-forest-emerald .to-emerald-50\/60 {
+  --tw-gradient-to: #162E24 var(--tw-gradient-to-position) !important;
+}
+
+.theme-forest-emerald .border-slate-100,
+.theme-forest-emerald .border-slate-200,
+.theme-forest-emerald .border-slate-200\/80,
+.theme-forest-emerald .border-slate-200\/60,
+.theme-forest-emerald .border-slate-300,
+.theme-forest-emerald .border-stone-200,
+.theme-forest-emerald .border-stone-300,
+.theme-forest-emerald .border-\[\#E6DFC5\],
+.theme-forest-emerald .border-\[\#E6DFC5\]\/80,
+.theme-forest-emerald .border-\[\#E6DFC5\]\/60,
+.theme-forest-emerald .border-\[\#E6DFC5\]\/40 {
+  border-color: #1E3D30 !important;
+}
+
+.theme-forest-emerald .border-indigo-100,
+.theme-forest-emerald .border-indigo-200,
+.theme-forest-emerald .border-indigo-200\/90,
+.theme-forest-emerald .border-indigo-300,
+.theme-forest-emerald .border-emerald-200,
+.theme-forest-emerald .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.38) !important;
+}
+
+.theme-forest-emerald .text-slate-900,
+.theme-forest-emerald .text-stone-900,
+.theme-forest-emerald .text-\[\#24211D\] {
+  color: #ECFDF5 !important;
+}
+
+.theme-forest-emerald .text-slate-800,
+.theme-forest-emerald .text-stone-800 {
+  color: #D1FAE5 !important;
+}
+
+.theme-forest-emerald .text-slate-700,
+.theme-forest-emerald .text-stone-700 {
+  color: #A7F3D0 !important;
+}
+
+.theme-forest-emerald .text-slate-600,
+.theme-forest-emerald .text-stone-600,
+.theme-forest-emerald .text-slate-500,
+.theme-forest-emerald .text-stone-500 {
+  color: #6EE7B7 !important;
+}
+
+.theme-forest-emerald .text-slate-400,
+.theme-forest-emerald .text-stone-400 {
+  color: #34D399 !important;
+}
+
+.theme-forest-emerald .text-indigo-900,
+.theme-forest-emerald .text-indigo-800,
+.theme-forest-emerald .text-indigo-700,
+.theme-forest-emerald .text-indigo-600,
+.theme-forest-emerald .text-emerald-900,
+.theme-forest-emerald .text-emerald-800,
+.theme-forest-emerald .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.theme-forest-emerald .bg-indigo-600 {
+  background-color: #059669 !important;
+}
+.theme-forest-emerald .hover\:bg-indigo-700:hover {
+  background-color: #047857 !important;
+}
+
+.theme-forest-emerald .hover\:bg-slate-50:hover,
+.theme-forest-emerald .hover\:bg-slate-100:hover,
+.theme-forest-emerald .hover\:bg-slate-200:hover,
+.theme-forest-emerald .hover\:bg-slate-200\/70:hover,
+.theme-forest-emerald .hover\:bg-slate-200\/60:hover,
+.theme-forest-emerald .hover\:bg-stone-100:hover,
+.theme-forest-emerald .hover\:bg-stone-200:hover,
+.theme-forest-emerald .hover\:bg-white:hover,
+.theme-forest-emerald .hover\:bg-\[\#EAE2D0\]:hover,
+.theme-forest-emerald .hover\:bg-\[\#F4EFE6\]:hover {
+  background-color: #1A362B !important;
+}
+
+.theme-forest-emerald .hover\:text-slate-900:hover,
+.theme-forest-emerald .hover\:text-slate-800:hover,
+.theme-forest-emerald .hover\:text-slate-700:hover {
+  color: #FFFFFF !important;
+}
+
+
+/* =========================================================================
+   3. CYBER VIOLET THEME (#0B0813 / #140E24 / #A855F7)
+   ========================================================================= */
+.theme-cyber-violet .bg-slate-50,
+.theme-cyber-violet .bg-slate-50\/90,
+.theme-cyber-violet .bg-slate-50\/80,
+.theme-cyber-violet .bg-slate-50\/70,
+.theme-cyber-violet .bg-slate-50\/60,
+.theme-cyber-violet .bg-slate-50\/50,
+.theme-cyber-violet .bg-stone-50,
+.theme-cyber-violet .bg-\[\#FAF7F2\],
+.theme-cyber-violet .bg-\[\#FAF8F5\],
+.theme-cyber-violet .bg-\[\#FAF8F4\],
+.theme-cyber-violet .bg-\[\#F7F3EA\] {
+  background-color: #0B0813 !important;
+}
+
+.theme-cyber-violet .bg-white,
+.theme-cyber-violet .bg-white\/95,
+.theme-cyber-violet .bg-white\/90,
+.theme-cyber-violet .bg-white\/80,
+.theme-cyber-violet .bg-white\/70,
+.theme-cyber-violet .bg-white\/60 {
+  background-color: #140E24 !important;
+}
+
+.theme-cyber-violet .bg-slate-100,
+.theme-cyber-violet .bg-slate-100\/90,
+.theme-cyber-violet .bg-slate-100\/80,
+.theme-cyber-violet .bg-slate-100\/70,
+.theme-cyber-violet .bg-slate-100\/60,
+.theme-cyber-violet .bg-slate-200,
+.theme-cyber-violet .bg-slate-200\/70,
+.theme-cyber-violet .bg-slate-200\/60,
+.theme-cyber-violet .bg-stone-100,
+.theme-cyber-violet .bg-stone-200\/70,
+.theme-cyber-violet .bg-\[\#F4EFE6\],
+.theme-cyber-violet .bg-\[\#F4EFE6\]\/60,
+.theme-cyber-violet .bg-\[\#F4EFE6\]\/70,
+.theme-cyber-violet .bg-\[\#F5EFE6\] {
+  background-color: #1F1538 !important;
+}
+
+.theme-cyber-violet .bg-indigo-50,
+.theme-cyber-violet .bg-indigo-50\/80,
+.theme-cyber-violet .bg-indigo-50\/60,
+.theme-cyber-violet .bg-indigo-50\/50,
+.theme-cyber-violet .bg-indigo-50\/40,
+.theme-cyber-violet .bg-indigo-50\/30,
+.theme-cyber-violet .bg-indigo-100\/80 {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+}
+
+.theme-cyber-violet .bg-emerald-50,
+.theme-cyber-violet .bg-emerald-50\/90,
+.theme-cyber-violet .bg-emerald-50\/60,
+.theme-cyber-violet .bg-emerald-100,
+.theme-cyber-violet .bg-emerald-200\/70 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+.theme-cyber-violet .from-indigo-50 {
+  --tw-gradient-from: #140E24 var(--tw-gradient-from-position) !important;
+}
+.theme-cyber-violet .via-white {
+  --tw-gradient-via: #100B1D var(--tw-gradient-via-position) !important;
+}
+.theme-cyber-violet .to-emerald-50\/60 {
+  --tw-gradient-to: #1D1433 var(--tw-gradient-to-position) !important;
+}
+
+.theme-cyber-violet .border-slate-100,
+.theme-cyber-violet .border-slate-200,
+.theme-cyber-violet .border-slate-200\/80,
+.theme-cyber-violet .border-slate-200\/60,
+.theme-cyber-violet .border-slate-300,
+.theme-cyber-violet .border-stone-200,
+.theme-cyber-violet .border-stone-300,
+.theme-cyber-violet .border-\[\#E6DFC5\],
+.theme-cyber-violet .border-\[\#E6DFC5\]\/80,
+.theme-cyber-violet .border-\[\#E6DFC5\]\/60,
+.theme-cyber-violet .border-\[\#E6DFC5\]\/40 {
+  border-color: #2B1D4A !important;
+}
+
+.theme-cyber-violet .border-indigo-100,
+.theme-cyber-violet .border-indigo-200,
+.theme-cyber-violet .border-indigo-200\/90,
+.theme-cyber-violet .border-indigo-300 {
+  border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+.theme-cyber-violet .border-emerald-200,
+.theme-cyber-violet .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.theme-cyber-violet .text-slate-900,
+.theme-cyber-violet .text-stone-900,
+.theme-cyber-violet .text-\[\#24211D\] {
+  color: #FAF5FF !important;
+}
+
+.theme-cyber-violet .text-slate-800,
+.theme-cyber-violet .text-stone-800 {
+  color: #F3E8FF !important;
+}
+
+.theme-cyber-violet .text-slate-700,
+.theme-cyber-violet .text-stone-700 {
+  color: #E9D5FF !important;
+}
+
+.theme-cyber-violet .text-slate-600,
+.theme-cyber-violet .text-stone-600,
+.theme-cyber-violet .text-slate-500,
+.theme-cyber-violet .text-stone-500 {
+  color: #C4B5FD !important;
+}
+
+.theme-cyber-violet .text-slate-400,
+.theme-cyber-violet .text-stone-400 {
+  color: #A78BFA !important;
+}
+
+.theme-cyber-violet .text-indigo-900,
+.theme-cyber-violet .text-indigo-800,
+.theme-cyber-violet .text-indigo-700,
+.theme-cyber-violet .text-indigo-600 {
+  color: #D8B4FE !important;
+}
+
+.theme-cyber-violet .text-emerald-900,
+.theme-cyber-violet .text-emerald-800,
+.theme-cyber-violet .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.theme-cyber-violet .bg-indigo-600 {
+  background-color: #7C3AED !important;
+}
+.theme-cyber-violet .hover\:bg-indigo-700:hover {
+  background-color: #6D28D9 !important;
+}
+
+.theme-cyber-violet .hover\:bg-slate-50:hover,
+.theme-cyber-violet .hover\:bg-slate-100:hover,
+.theme-cyber-violet .hover\:bg-slate-200:hover,
+.theme-cyber-violet .hover\:bg-slate-200\/70:hover,
+.theme-cyber-violet .hover\:bg-slate-200\/60:hover,
+.theme-cyber-violet .hover\:bg-stone-100:hover,
+.theme-cyber-violet .hover\:bg-stone-200:hover,
+.theme-cyber-violet .hover\:bg-white:hover,
+.theme-cyber-violet .hover\:bg-\[\#EAE2D0\]:hover,
+.theme-cyber-violet .hover\:bg-\[\#F4EFE6\]:hover {
+  background-color: #241842 !important;
+}
+
+.theme-cyber-violet .hover\:text-slate-900:hover,
+.theme-cyber-violet .hover\:text-slate-800:hover,
+.theme-cyber-violet .hover\:text-slate-700:hover {
+  color: #FFFFFF !important;
+}
+
+
+/* =========================================================================
+   4. CRIMSON NEBULA THEME (#121014 / #1D161F / #F43F5E)
+   ========================================================================= */
+.theme-crimson-nebula .bg-slate-50,
+.theme-crimson-nebula .bg-slate-50\/90,
+.theme-crimson-nebula .bg-slate-50\/80,
+.theme-crimson-nebula .bg-slate-50\/70,
+.theme-crimson-nebula .bg-slate-50\/60,
+.theme-crimson-nebula .bg-slate-50\/50,
+.theme-crimson-nebula .bg-stone-50,
+.theme-crimson-nebula .bg-\[\#FAF7F2\],
+.theme-crimson-nebula .bg-\[\#FAF8F5\],
+.theme-crimson-nebula .bg-\[\#FAF8F4\],
+.theme-crimson-nebula .bg-\[\#F7F3EA\] {
+  background-color: #12090D !important;
+}
+
+.theme-crimson-nebula .bg-white,
+.theme-crimson-nebula .bg-white\/95,
+.theme-crimson-nebula .bg-white\/90,
+.theme-crimson-nebula .bg-white\/80,
+.theme-crimson-nebula .bg-white\/70,
+.theme-crimson-nebula .bg-white\/60 {
+  background-color: #1F0F17 !important;
+}
+
+.theme-crimson-nebula .bg-slate-100,
+.theme-crimson-nebula .bg-slate-100\/90,
+.theme-crimson-nebula .bg-slate-100\/80,
+.theme-crimson-nebula .bg-slate-100\/70,
+.theme-crimson-nebula .bg-slate-100\/60,
+.theme-crimson-nebula .bg-slate-200,
+.theme-crimson-nebula .bg-slate-200\/70,
+.theme-crimson-nebula .bg-slate-200\/60,
+.theme-crimson-nebula .bg-stone-100,
+.theme-crimson-nebula .bg-stone-200\/70,
+.theme-crimson-nebula .bg-\[\#F4EFE6\],
+.theme-crimson-nebula .bg-\[\#F4EFE6\]\/60,
+.theme-crimson-nebula .bg-\[\#F4EFE6\]\/70,
+.theme-crimson-nebula .bg-\[\#F5EFE6\] {
+  background-color: #2D1521 !important;
+}
+
+.theme-crimson-nebula .bg-indigo-50,
+.theme-crimson-nebula .bg-indigo-50\/80,
+.theme-crimson-nebula .bg-indigo-50\/60,
+.theme-crimson-nebula .bg-indigo-50\/50,
+.theme-crimson-nebula .bg-indigo-50\/40,
+.theme-crimson-nebula .bg-indigo-50\/30,
+.theme-crimson-nebula .bg-indigo-100\/80 {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+}
+
+.theme-crimson-nebula .bg-emerald-50,
+.theme-crimson-nebula .bg-emerald-50\/90,
+.theme-crimson-nebula .bg-emerald-50\/60,
+.theme-crimson-nebula .bg-emerald-100,
+.theme-crimson-nebula .bg-emerald-200\/70 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+.theme-crimson-nebula .from-indigo-50 {
+  --tw-gradient-from: #1F0F17 var(--tw-gradient-from-position) !important;
+}
+.theme-crimson-nebula .via-white {
+  --tw-gradient-via: #170B11 var(--tw-gradient-via-position) !important;
+}
+.theme-crimson-nebula .to-emerald-50\/60 {
+  --tw-gradient-to: #29131E var(--tw-gradient-to-position) !important;
+}
+
+.theme-crimson-nebula .border-slate-100,
+.theme-crimson-nebula .border-slate-200,
+.theme-crimson-nebula .border-slate-200\/80,
+.theme-crimson-nebula .border-slate-200\/60,
+.theme-crimson-nebula .border-slate-300,
+.theme-crimson-nebula .border-stone-200,
+.theme-crimson-nebula .border-stone-300,
+.theme-crimson-nebula .border-\[\#E6DFC5\],
+.theme-crimson-nebula .border-\[\#E6DFC5\]\/80,
+.theme-crimson-nebula .border-\[\#E6DFC5\]\/60,
+.theme-crimson-nebula .border-\[\#E6DFC5\]\/40 {
+  border-color: #3D1C2C !important;
+}
+
+.theme-crimson-nebula .border-indigo-100,
+.theme-crimson-nebula .border-indigo-200,
+.theme-crimson-nebula .border-indigo-200\/90,
+.theme-crimson-nebula .border-indigo-300 {
+  border-color: rgba(244, 63, 94, 0.4) !important;
+}
+
+.theme-crimson-nebula .border-emerald-200,
+.theme-crimson-nebula .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.theme-crimson-nebula .text-slate-900,
+.theme-crimson-nebula .text-stone-900,
+.theme-crimson-nebula .text-\[\#24211D\] {
+  color: #FFF1F2 !important;
+}
+
+.theme-crimson-nebula .text-slate-800,
+.theme-crimson-nebula .text-stone-800 {
+  color: #FFE4E6 !important;
+}
+
+.theme-crimson-nebula .text-slate-700,
+.theme-crimson-nebula .text-stone-700 {
+  color: #FECDD3 !important;
+}
+
+.theme-crimson-nebula .text-slate-600,
+.theme-crimson-nebula .text-stone-600,
+.theme-crimson-nebula .text-slate-500,
+.theme-crimson-nebula .text-stone-500 {
+  color: #FDA4AF !important;
+}
+
+.theme-crimson-nebula .text-slate-400,
+.theme-crimson-nebula .text-stone-400 {
+  color: #FB7185 !important;
+}
+
+.theme-crimson-nebula .text-indigo-900,
+.theme-crimson-nebula .text-indigo-800,
+.theme-crimson-nebula .text-indigo-700,
+.theme-crimson-nebula .text-indigo-600 {
+  color: #FDA4AF !important;
+}
+
+.theme-crimson-nebula .text-emerald-900,
+.theme-crimson-nebula .text-emerald-800,
+.theme-crimson-nebula .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.theme-crimson-nebula .bg-indigo-600 {
+  background-color: #E11D48 !important;
+}
+.theme-crimson-nebula .hover\:bg-indigo-700:hover {
+  background-color: #BE123C !important;
+}
+
+.theme-crimson-nebula .hover\:bg-slate-50:hover,
+.theme-crimson-nebula .hover\:bg-slate-100:hover,
+.theme-crimson-nebula .hover\:bg-slate-200:hover,
+.theme-crimson-nebula .hover\:bg-slate-200\/70:hover,
+.theme-crimson-nebula .hover\:bg-slate-200\/60:hover,
+.theme-crimson-nebula .hover\:bg-stone-100:hover,
+.theme-crimson-nebula .hover\:bg-stone-200:hover,
+.theme-crimson-nebula .hover\:bg-white:hover,
+.theme-crimson-nebula .hover\:bg-\[\#EAE2D0\]:hover,
+.theme-crimson-nebula .hover\:bg-\[\#F4EFE6\]:hover {
+  background-color: #331826 !important;
+}
+
+.theme-crimson-nebula .hover\:text-slate-900:hover,
+.theme-crimson-nebula .hover\:text-slate-800:hover,
+.theme-crimson-nebula .hover\:text-slate-700:hover {
+  color: #FFFFFF !important;
+}
+
+
+/* =========================================================================
+   5. NORDIC FROST THEME (Crisp Scandinavian Azure - #F0F9FF / #FFFFFF / #0284C7)
+   ========================================================================= */
+.theme-nordic-frost .bg-slate-50,
+.theme-nordic-frost .bg-slate-50\/90,
+.theme-nordic-frost .bg-slate-50\/80,
+.theme-nordic-frost .bg-slate-50\/70,
+.theme-nordic-frost .bg-slate-50\/60,
+.theme-nordic-frost .bg-slate-50\/50,
+.theme-nordic-frost .bg-stone-50,
+.theme-nordic-frost .bg-\[\#FAF7F2\],
+.theme-nordic-frost .bg-\[\#FAF8F5\],
+.theme-nordic-frost .bg-\[\#FAF8F4\],
+.theme-nordic-frost .bg-\[\#F7F3EA\] {
+  background-color: #F0F9FF !important;
+}
+
+.theme-nordic-frost .bg-white,
+.theme-nordic-frost .bg-white\/95,
+.theme-nordic-frost .bg-white\/90,
+.theme-nordic-frost .bg-white\/80,
+.theme-nordic-frost .bg-white\/70,
+.theme-nordic-frost .bg-white\/60 {
+  background-color: #FFFFFF !important;
+}
+
+.theme-nordic-frost .bg-slate-100,
+.theme-nordic-frost .bg-slate-100\/90,
+.theme-nordic-frost .bg-slate-100\/80,
+.theme-nordic-frost .bg-slate-100\/70,
+.theme-nordic-frost .bg-slate-100\/60,
+.theme-nordic-frost .bg-slate-200,
+.theme-nordic-frost .bg-slate-200\/70,
+.theme-nordic-frost .bg-slate-200\/60,
+.theme-nordic-frost .bg-stone-100,
+.theme-nordic-frost .bg-\[\#F4EFE6\] {
+  background-color: #E0F2FE !important;
+}
+
+.theme-nordic-frost .border-slate-100,
+.theme-nordic-frost .border-slate-200,
+.theme-nordic-frost .border-slate-200\/80,
+.theme-nordic-frost .border-slate-200\/60,
+.theme-nordic-frost .border-slate-300,
+.theme-nordic-frost .border-stone-200,
+.theme-nordic-frost .border-\[\#E6DFC5\] {
+  border-color: #BAE6FD !important;
+}
+
+.theme-nordic-frost .text-slate-900,
+.theme-nordic-frost .text-stone-900,
+.theme-nordic-frost .text-\[\#24211D\] {
+  color: #0C4A6E !important;
+}
+
+.theme-nordic-frost .text-slate-800,
+.theme-nordic-frost .text-stone-800 {
+  color: #075985 !important;
+}
+
+.theme-nordic-frost .text-slate-700,
+.theme-nordic-frost .text-stone-700 {
+  color: #0369A1 !important;
+}
+
+.theme-nordic-frost .text-slate-600,
+.theme-nordic-frost .text-stone-600,
+.theme-nordic-frost .text-slate-500,
+.theme-nordic-frost .text-stone-500 {
+  color: #0284C7 !important;
+}
+
+.theme-nordic-frost .bg-indigo-600 {
+  background-color: #0284C7 !important;
+}
+.theme-nordic-frost .hover\:bg-indigo-700:hover {
+  background-color: #0369A1 !important;
+}
+
+.theme-nordic-frost .hover\:bg-slate-50:hover,
+.theme-nordic-frost .hover\:bg-slate-100:hover,
+.theme-nordic-frost .hover\:bg-slate-200:hover,
+.theme-nordic-frost .hover\:bg-white:hover {
+  background-color: #E0F2FE !important;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.pulse-available {
+  animation: pulse-ring 2.5s infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-160px) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-240px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-float-up {
+  animation: floatUp 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE MEDIA QUERIES & IMAGE OPTIMIZATION
+   Breakpoints:
+   - Base (Mobile-First Default): < 768px (Mobile Phones)
+   - Tablet: 768px - 1024px
+   - Desktop: > 1024px (1025px+)
+   ========================================================================== */
+
+/* 1. Base Mobile-First Rules (Default for Mobile Phones < 768px) */
+img,
+.responsive-img {
+  max-width: 100%;
+  display: block;
+  image-rendering: auto;
+  -webkit-user-drag: none;
+}
+
+img[loading="lazy"] {
+  content-visibility: auto;
+}
+
+.chat-attachment-img-wrapper {
+  width: 100%;
+  max-width: min(82vw, 280px);
+}
+
+.chat-attachment-img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* 2. Mobile Phones (< 768px) */
+@media screen and (max-width: 767px) {
+  :root {
+    --workspace-sidebar-width: 100%;
+    --chat-bubble-max-width: 88%;
+    --attachment-max-width: 82vw;
+  }
+
+  /* Compact spacing and fluid containers on mobile viewports */
+  header {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+
+  /* Ensure chat message bubbles & attachments never cause horizontal overflow */
+  .group\/msg {
+    max-width: 88% !important;
+  }
+
+  .group\/img {
+    max-width: min(82vw, 280px) !important;
+  }
+
+  .group\/img img.responsive-img {
+    max-height: 13.5rem;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Responsive modal sizing on mobile phones */
+  [role="dialog"],
+  .modal-responsive-card {
+    width: 100%;
+    max-width: 96vw;
+  }
+}
+
+/* 3. Tablet Devices (768px - 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  :root {
+    --workspace-sidebar-width: 280px;
+    --chat-bubble-max-width: 74%;
+    --attachment-max-width: 52vw;
+  }
+
+  /* Adaptive two-column workspace for iPad & Android tablets */
+  aside.md\:w-80 {
+    width: 280px !important;
+    min-width: 280px;
+  }
+
+  .group\/msg {
+    max-width: 74%;
+  }
+
+  .group\/img,
+  .chat-attachment-img-wrapper {
+    max-width: min(52vw, 340px);
+  }
+
+  .group\/img img.responsive-img,
+  .chat-attachment-img {
+    max-height: 15.5rem;
+  }
+}
+
+/* 4. Mobile-First Step-Up for Tablet & Desktop (>= 768px) */
+@media screen and (min-width: 768px) {
+  header {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .chat-attachment-img-wrapper {
+    max-width: 340px;
+  }
+
+  .chat-attachment-img {
+    max-height: 256px;
+  }
+}
+
+/* 5. Desktop & Wide Screens (> 1024px) */
+@media screen and (min-width: 1025px) {
+  :root {
+    --workspace-sidebar-width: 340px;
+    --chat-bubble-max-width: 65%;
+    --attachment-max-width: 384px;
+  }
+
+  aside.lg\:w-\[350px\] {
+    width: 350px;
+  }
+
+  .group\/msg {
+    max-width: 34rem;
+  }
+
+  .group\/img,
+  .chat-attachment-img-wrapper {
+    max-width: 24rem;
+  }
+
+  .group\/img img.responsive-img,
+  .chat-attachment-img {
+    max-height: 16.5rem;
+  }
+}
+
+/* 6. High-DPI / Retina Mobile & Tablet Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .responsive-img {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+

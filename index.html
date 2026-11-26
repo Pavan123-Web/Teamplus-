@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var origDebug = console.debug;
+        var origError = console.error;
+        console.debug = function () {
+          if (arguments[0] && typeof arguments[0] === 'string' && arguments[0].indexOf('[vite]') !== -1) {
+            return;
+          }
+          return origDebug.apply(console, arguments);
+        };
+        console.error = function () {
+          if (arguments[0] && typeof arguments[0] === 'string' && arguments[0].indexOf('[vite]') !== -1) {
+            return;
+          }
+          return origError.apply(console, arguments);
+        };
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason;
+          var msg = (reason && (reason.message || String(reason))) || '';
+          if (msg.indexOf('WebSocket closed without opened') !== -1 || msg.indexOf('[vite]') !== -1) {
+            event.preventDefault();
+          }
+        });
+        var NativeWebSocket = window.WebSocket;
+        if (!NativeWebSocket) return;
+        function PatchedWebSocket(url, protocols) {
+          var isViteHmr =
+            protocols === 'vite-hmr' ||
+            (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) ||
+            (typeof url === 'string' && url.indexOf(':24678') !== -1);
+          if (isViteHmr) {
+            return {
+              url: String(url || ''),
+              protocol: 'vite-hmr',
+              readyState: 1,
+              OPEN: 1,
+              CONNECTING: 0,
+              CLOSING: 2,
+              CLOSED: 3,
+              bufferedAmount: 0,
+              extensions: '',
+              binaryType: 'blob',
+              onopen: null,
+              onerror: null,
+              onclose: null,
+              onmessage: null,
+              addEventListener: function () {},
+              removeEventListener: function () {},
+              dispatchEvent: function () {
+                return true;
+              },
+              send: function () {},
+              close: function () {
+                this.readyState = 3;
+              },
+            };
+          }
+          return protocols !== undefined
+            ? new NativeWebSocket(url, protocols)
+            : new NativeWebSocket(url);
+        }
+        PatchedWebSocket.prototype = NativeWebSocket.prototype;
+        PatchedWebSocket.CONNECTING = NativeWebSocket.CONNECTING;
+        PatchedWebSocket.OPEN = NativeWebSocket.OPEN;
+        PatchedWebSocket.CLOSING = NativeWebSocket.CLOSING;
+        PatchedWebSocket.CLOSED = NativeWebSocket.CLOSED;
+        window.WebSocket = PatchedWebSocket;
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <title>TeamPulse – Encrypted Team Voice, Video & Multilingual Chat</title>
+    <meta name="description" content="Secure team communication platform featuring end-to-end encrypted messaging, peer-to-peer HD voice & video calls, screen sharing, and real-time AI translation in 20+ languages." />
+    <meta name="keywords" content="encrypted team chat, secure voice calls, video conferencing, WebRTC, end-to-end encryption, E2EE messaging, AI language translation, multilingual chat, remote team collaboration, file sharing, TeamPulse" />
+    <link rel="canonical" href="https://teampulse.work" />
+    <meta name="application-name" content="TeamPulse" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TeamPulse" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:site_name" content="TeamPulse" />
+    <meta property="og:title" content="TeamPulse – Encrypted Team Voice, Video & Multilingual Chat" />
+    <meta property="og:description" content="Secure team communication platform featuring end-to-end encrypted messaging, peer-to-peer HD voice & video calls, screen sharing, and real-time AI translation in 20+ languages." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://teampulse.work" />
+    <meta property="og:image" content="/icon-512.png?v=3" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@teampulse" />
+    <meta name="twitter:title" content="TeamPulse – Encrypted Team Voice, Video & Multilingual Chat" />
+    <meta name="twitter:description" content="Secure team communication platform featuring end-to-end encrypted messaging, peer-to-peer HD voice & video calls, screen sharing, and real-time AI translation in 20+ languages." />
+    <meta name="twitter:image" content="/icon-512.png?v=3" />
+
+    <!-- CDN & Font Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.teampulse.work" />
+
+    <!-- Brand Favicons & Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon-precomposed.png?v=3" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3" />
+    <link rel="manifest" href="/manifest.webmanifest?v=3" />
+
+    <!-- Schema.org Structured Data (JSON-LD) for Organization, WebApplication & FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://teampulse.work/#organization",
+            "name": "TeamPulse",
+            "url": "https://teampulse.work",
+            "logo": "https://teampulse.work/teampulse-logo.svg",
+            "description": "Enterprise-grade real-time encrypted team communication, HD WebRTC calling, and multilingual AI translation platform.",
+            "sameAs": [
+              "https://github.com/teampulse",
+              "https://twitter.com/teampulse"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Customer Support",
+              "email": "support@teampulse.work",
+              "availableLanguage": ["English", "Spanish", "French", "German", "Chinese", "Japanese"]
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://teampulse.work/#webapp",
+            "name": "TeamPulse",
+            "url": "https://teampulse.work",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Web, iOS, Android, macOS, Windows, Linux",
+            "browserRequirements": "Requires WebRTC and modern HTML5 browser",
+            "description": "Secure team collaboration software with AES-256-GCM client-side encryption, P2P video conferencing, screen sharing, file sharing, and AI translation in 20+ languages.",
+            "publisher": {
+              "@id": "https://teampulse.work/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "End-to-End Encrypted (AES-256-GCM) Private & Channel Messaging",
+              "Peer-to-Peer HD WebRTC Voice & Video Calling with Screen Share",
+              "AI Real-Time Language Translation across 20+ Languages",
+              "Live Multi-Device Presence & Google Account Sync",
+              "Mobile-Optimized Image and File Sharing with Responsive SrcSet",
+              "Content Delivery Network (CDN) Edge Caching with Low-Latency Delivery"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://teampulse.work/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does TeamPulse encrypt team chats and voice notes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "TeamPulse encrypts messages and audio notes locally in the user's browser using AES-256-GCM before transmission, ensuring zero-knowledge privacy where neither the server nor third parties can read messages without the channel key."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What languages does TeamPulse AI translation support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "TeamPulse supports instant translation across 20+ languages including English, Spanish, French, German, Chinese, Japanese, Hindi, Arabic, Portuguese, Russian, Italian, Korean, Dutch, Vietnamese, Indonesian, Turkish, Polish, Thai, Ukrainian, and Swedish."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does TeamPulse CDN edge caching optimize image loading on mobile devices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All static assets including CSS, JavaScript bundles, and images are edge-cached across global CDN locations with immutable cache headers (max-age 1 year). In addition, images are compressed to modern WebP format with multi-density responsive srcSet tiers (480w, 768w, 1200w), reducing mobile bandwidth usage by up to 98%."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny all paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isMatchingUser(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // User entity validation
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'email', 'displayName', 'status', 'lastSeen']) &&
+             data.keys().hasOnly(['id', 'email', 'displayName', 'photoURL', 'bio', 'role', 'department', 'status', 'customStatus', 'lastSeen', 'updatedAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 150 &&
+             data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 100 &&
+             (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 250000)) &&
+             (!('bio' in data) || (data.bio is string && data.bio.size() <= 500)) &&
+             (!('role' in data) || (data.role is string && data.role.size() <= 100)) &&
+             (!('department' in data) || (data.department is string && data.department.size() <= 100)) &&
+             data.status in ['available', 'away', 'busy', 'afk'] &&
+             (!('customStatus' in data) || (data.customStatus is string && data.customStatus.size() <= 120)) &&
+             data.lastSeen is timestamp &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Channel entity validation
+    function isValidChannel(data) {
+      return data.keys().hasAll(['id', 'name', 'createdBy', 'createdAt', 'isDirect']) &&
+             data.keys().hasOnly(['id', 'name', 'description', 'createdBy', 'createdAt', 'isDirect', 'members', 'lastMessageSnippet', 'lastMessageTime', 'dmPartnerId', 'dmPartnerName', 'dmPartnerPhoto']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 300)) &&
+             data.createdBy is string && data.createdBy.size() > 0 && data.createdBy.size() <= 128 &&
+             data.createdAt is timestamp &&
+             data.isDirect is bool &&
+             (!('members' in data) || (data.members is list && data.members.size() <= 100)) &&
+             (!('lastMessageSnippet' in data) || (data.lastMessageSnippet is string && data.lastMessageSnippet.size() <= 150)) &&
+             (!('lastMessageTime' in data) || data.lastMessageTime == null || data.lastMessageTime is timestamp) &&
+             (!('dmPartnerId' in data) || (data.dmPartnerId is string && data.dmPartnerId.size() <= 128)) &&
+             (!('dmPartnerName' in data) || (data.dmPartnerName is string && data.dmPartnerName.size() <= 100)) &&
+             (!('dmPartnerPhoto' in data) || (data.dmPartnerPhoto is string && data.dmPartnerPhoto.size() <= 250000));
+    }
+
+    // Poll entity validation
+    function isValidPoll(poll) {
+      return poll is map &&
+             poll.keys().hasAll(['question', 'options']) &&
+             poll.question is string && poll.question.size() > 0 && poll.question.size() <= 500 &&
+             poll.options is list && poll.options.size() >= 2 && poll.options.size() <= 20 &&
+             (!('allowMultiple' in poll) || poll.allowMultiple is bool) &&
+             (!('isClosed' in poll) || poll.isClosed is bool) &&
+             (!('totalVotes' in poll) || (poll.totalVotes is int || poll.totalVotes is float || poll.totalVotes is number)) &&
+             (!('createdBy' in poll) || (poll.createdBy is string && poll.createdBy.size() <= 128));
+    }
+
+    // Message entity validation
+    function isValidMessage(data) {
+      return data.keys().hasAll(['id', 'channelId', 'senderId', 'senderName', 'encryptedText', 'iv', 'createdAt']) &&
+             data.keys().hasOnly(['id', 'channelId', 'senderId', 'senderName', 'senderPhoto', 'encryptedText', 'iv', 'hasFile', 'fileAttachment', 'hasVoice', 'voiceDuration', 'reactions', 'replyTo', 'type', 'poll', 'isImportant', 'importantLabel', 'createdAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.channelId is string && data.channelId.size() > 0 && data.channelId.size() <= 128 &&
+             data.senderId is string && isMatchingUser(data.senderId) &&
+             data.senderName is string && data.senderName.size() > 0 && data.senderName.size() <= 100 &&
+             (!('senderPhoto' in data) || (data.senderPhoto is string && data.senderPhoto.size() <= 250000)) &&
+             data.encryptedText is string && data.encryptedText.size() <= 1000000 &&
+             data.iv is string && data.iv.size() <= 64 &&
+             (!('hasFile' in data) || data.hasFile is bool) &&
+             (!('fileAttachment' in data) || (data.fileAttachment is map)) &&
+             (!('hasVoice' in data) || data.hasVoice is bool) &&
+             (!('voiceDuration' in data) || (data.voiceDuration is int || data.voiceDuration is float || data.voiceDuration is number)) &&
+             (!('reactions' in data) || data.reactions is map) &&
+             (!('replyTo' in data) || (data.replyTo is map)) &&
+             (!('type' in data) || (data.type is string && data.type in ['text', 'file', 'voice', 'poll'])) &&
+             (!('poll' in data) || isValidPoll(data.poll)) &&
+             (!('isImportant' in data) || data.isImportant is bool) &&
+             (!('importantLabel' in data) || (data.importantLabel is string && data.importantLabel.size() <= 120)) &&
+             data.createdAt is timestamp;
+    }
+
+    // Typing status entity validation
+    function isValidTyping(data) {
+      return data.keys().hasAll(['userId', 'userName', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'userName', 'userPhoto', 'channelId', 'updatedAt']) &&
+             data.userId is string && isMatchingUser(data.userId) &&
+             data.userName is string && data.userName.size() > 0 && data.userName.size() <= 100 &&
+             (!('userPhoto' in data) || (data.userPhoto is string && data.userPhoto.size() <= 250000)) &&
+             (!('channelId' in data) || (data.channelId is string && data.channelId.size() <= 128)) &&
+             data.updatedAt is timestamp;
+    }
+
+    // Call entity validation
+    function isValidCall(data) {
+      return data.keys().hasAll(['id', 'callerId', 'callerName', 'receiverId', 'type', 'status', 'createdAt']) &&
+             data.keys().hasOnly(['id', 'callerId', 'callerClientId', 'callerName', 'callerPhoto', 'receiverId', 'channelId', 'type', 'status', 'offer', 'answer', 'createdAt', 'updatedAt', 'lastHeartbeat']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.callerId is string && data.callerId.size() > 0 && data.callerId.size() <= 128 &&
+             (!('callerClientId' in data) || (data.callerClientId is string && data.callerClientId.size() <= 128)) &&
+             data.callerName is string && data.callerName.size() > 0 && data.callerName.size() <= 100 &&
+             (!('callerPhoto' in data) || (data.callerPhoto is string && data.callerPhoto.size() <= 250000)) &&
+             data.receiverId is string && data.receiverId.size() > 0 && data.receiverId.size() <= 128 &&
+             (!('channelId' in data) || (data.channelId is string && data.channelId.size() <= 128)) &&
+             data.type in ['video', 'voice'] &&
+             data.status in ['ringing', 'connected', 'ended', 'rejected'] &&
+             (!('offer' in data) || data.offer is map) &&
+             (!('answer' in data) || data.answer is map) &&
+             data.createdAt is timestamp &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp) &&
+             (!('lastHeartbeat' in data) || data.lastHeartbeat is timestamp);
+    }
+
+    // Ice Candidate validation
+    function isValidIceCandidate(data) {
+      return data.keys().hasAll(['candidate', 'createdAt']) &&
+             data.keys().hasOnly(['candidate', 'sdpMid', 'sdpMLineIndex', 'createdAt']) &&
+             data.candidate is string && data.candidate.size() <= 4000 &&
+             (!('sdpMid' in data) || (data.sdpMid is string && data.sdpMid.size() <= 100)) &&
+             (!('sdpMLineIndex' in data) || (data.sdpMLineIndex is int || data.sdpMLineIndex is float || data.sdpMLineIndex is number)) &&
+             data.createdAt is timestamp;
+    }
+
+    // CallLog entity validation
+    function isValidCallLog(data) {
+      return data.keys().hasAll(['id', 'callerId', 'callerName', 'receiverId', 'receiverName', 'type', 'status', 'duration', 'timestamp']) &&
+             data.keys().hasOnly(['id', 'callerId', 'callerName', 'callerPhoto', 'receiverId', 'receiverName', 'receiverPhoto', 'type', 'status', 'duration', 'timestamp']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.callerId is string && data.callerId.size() > 0 && data.callerId.size() <= 128 &&
+             data.callerName is string && data.callerName.size() > 0 && data.callerName.size() <= 100 &&
+             (!('callerPhoto' in data) || (data.callerPhoto is string && data.callerPhoto.size() <= 250000)) &&
+             data.receiverId is string && data.receiverId.size() > 0 && data.receiverId.size() <= 128 &&
+             data.receiverName is string && data.receiverName.size() > 0 && data.receiverName.size() <= 100 &&
+             (!('receiverPhoto' in data) || (data.receiverPhoto is string && data.receiverPhoto.size() <= 250000)) &&
+             data.type in ['video', 'voice'] &&
+             data.status in ['completed', 'missed', 'rejected'] &&
+             (data.duration is int || data.duration is float || data.duration is number) && data.duration >= 0 &&
+             data.timestamp is timestamp;
+    }
+
+    // Notification entity validation
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'recipientId', 'senderId', 'senderName', 'channelId', 'channelName', 'snippet', 'createdAt']) &&
+             data.keys().hasOnly(['id', 'recipientId', 'senderId', 'senderName', 'senderPhoto', 'channelId', 'channelName', 'isDirect', 'snippet', 'read', 'createdAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+             data.recipientId is string && data.recipientId.size() > 0 && data.recipientId.size() <= 128 &&
+             data.senderId is string && isMatchingUser(data.senderId) &&
+             data.senderName is string && data.senderName.size() > 0 && data.senderName.size() <= 100 &&
+             (!('senderPhoto' in data) || (data.senderPhoto is string && data.senderPhoto.size() <= 250000)) &&
+             data.channelId is string && data.channelId.size() > 0 && data.channelId.size() <= 128 &&
+             data.channelName is string && data.channelName.size() > 0 && data.channelName.size() <= 100 &&
+             (!('isDirect' in data) || data.isDirect is bool) &&
+             data.snippet is string && data.snippet.size() <= 500 &&
+             (!('read' in data) || data.read is bool) &&
+             data.createdAt is timestamp;
+    }
+
+    // Connection testing endpoint for boot test
+    match /test/{docId} {
+      allow read: if isSignedIn() && docId == 'connection';
+      allow write: if false;
+    }
+
+    // Users Collection - profiles, employee directory, and real-time presence
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn();
+
+      allow create: if isSignedIn() && isValidId(userId) &&
+                    isValidUser(incoming());
+
+      allow update: if isSignedIn() && isValidId(userId) &&
+                    isValidUser(incoming());
+
+      allow delete: if isSignedIn() && isValidId(userId);
+    }
+
+    // Channels Collection
+    match /channels/{channelId} {
+      allow get, list: if isSignedIn();
+
+      allow create: if isSignedIn() && isValidId(channelId) &&
+                    isValidChannel(incoming());
+
+      allow update: if isSignedIn() && isValidId(channelId) &&
+                    isValidChannel(incoming());
+
+      allow delete: if isSignedIn() && isValidId(channelId);
+
+      // Channel Messages Subcollection
+      match /messages/{messageId} {
+        allow get, list: if isSignedIn();
+
+        allow create: if isSignedIn() && isValidId(messageId) &&
+                      isValidMessage(incoming()) &&
+                      incoming().channelId == channelId &&
+                      isMatchingUser(incoming().senderId);
+
+        allow update: if isSignedIn() && isValidId(messageId) &&
+                      isValidMessage(incoming()) &&
+                      incoming().id == existing().id &&
+                      incoming().channelId == existing().channelId &&
+                      incoming().senderId == existing().senderId &&
+                      incoming().senderName == existing().senderName &&
+                      incoming().encryptedText == existing().encryptedText &&
+                      incoming().iv == existing().iv &&
+                      incoming().createdAt == existing().createdAt &&
+                      incoming().diff(existing()).affectedKeys().hasOnly(['reactions', 'poll', 'isImportant', 'importantLabel']);
+
+        allow delete: if isSignedIn() && isValidId(messageId) && isMatchingUser(existing().senderId);
+      }
+
+      // Real-time typing indicators subcollection
+      match /typing/{userId} {
+        allow get, list: if isSignedIn();
+        allow create, update: if isSignedIn() && isValidId(userId) &&
+                              isMatchingUser(userId) &&
+                              isValidTyping(incoming());
+        allow delete: if isSignedIn() && isValidId(userId) &&
+                      isMatchingUser(userId);
+      }
+    }
+
+    // Calls Collection - WebRTC Signaling
+    match /calls/{callId} {
+      allow get, list: if isSignedIn();
+
+      allow create: if isSignedIn() && isValidId(callId) &&
+                    isValidCall(incoming()) &&
+                    isMatchingUser(incoming().callerId);
+
+      allow update: if isSignedIn() && isValidId(callId) &&
+                    isValidCall(incoming());
+
+      allow delete: if isSignedIn() && isValidId(callId);
+
+      // Caller ICE Candidates: Valid candidates written during connection negotiation
+      match /callerCandidates/{candidateId} {
+        allow get, list: if isSignedIn();
+        allow create: if isSignedIn() && isValidId(candidateId) &&
+                      isValidIceCandidate(incoming());
+        allow update, delete: if false;
+      }
+
+      // Receiver ICE Candidates: Valid candidates written during connection negotiation
+      match /receiverCandidates/{candidateId} {
+        allow get, list: if isSignedIn();
+        allow create: if isSignedIn() && isValidId(candidateId) &&
+                      isValidIceCandidate(incoming());
+        allow update, delete: if false;
+      }
+
+      // Cross-instance media relay bridge when symmetric mobile CGNAT blocks UDP
+      match /mediaRelay/{slotId} {
+        allow read, write: if isSignedIn() && isValidId(slotId);
+      }
+    }
+
+    // Call Logs Collection - historical records of calls
+    match /callLogs/{logId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(logId) &&
+                    isValidCallLog(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(logId);
+    }
+
+    // Cross-device notifications collection for real-time pop-ups
+    match /notifications/{notificationId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(notificationId) &&
+                    isValidNotification(incoming()) &&
+                    isMatchingUser(incoming().senderId);
+      allow update: if isSignedIn() && isValidId(notificationId) &&
+                    isValidNotification(incoming()) &&
+                    incoming().id == existing().id &&
+                    incoming().createdAt == existing().createdAt &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isSignedIn() && isValidId(notificationId) &&
+                    (isMatchingUser(existing().recipientId) || isMatchingUser(existing().senderId));
+    }
+  }
+}

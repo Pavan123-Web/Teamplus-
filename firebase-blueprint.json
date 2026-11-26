@@ -1,0 +1,481 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Team member profile with presence status, last seen timestamp, and preferences",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "User identifier matching Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Member full name"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "User profile avatar image URL or compressed image data"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short member biography, role, or background"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Employee job title or role"
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Employee department or team"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "away", "busy", "afk"],
+          "description": "Real-time presence indicator status"
+        },
+        "customStatus": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Custom status message (e.g., In meeting, Focusing, Out for lunch)"
+        },
+        "lastSeen": {
+          "type": "string",
+          "description": "Server timestamp of last activity"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when profile or status was updated"
+        }
+      },
+      "required": ["id", "email", "displayName", "status", "lastSeen"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Team communication channel or direct message thread",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Channel unique identifier"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Channel name or DM label"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Channel topic and purpose"
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of creator"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Channel creation timestamp"
+        },
+        "isDirect": {
+          "type": "boolean",
+          "description": "Whether this is a direct 1-on-1 message channel"
+        },
+        "members": {
+          "type": "array",
+          "description": "Member UIDs for direct channels"
+        },
+        "lastMessageSnippet": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Short preview of the latest message"
+        },
+        "lastMessageTime": {
+          "type": "string",
+          "description": "Timestamp of the latest message"
+        },
+        "dmPartnerId": {
+          "type": "string",
+          "description": "Partner UID for 1-on-1 direct message conversation"
+        },
+        "dmPartnerName": {
+          "type": "string",
+          "description": "Partner display name for direct messages"
+        },
+        "dmPartnerPhoto": {
+          "type": "string",
+          "description": "Partner avatar photo URL for direct messages"
+        }
+      },
+      "required": ["id", "name", "createdBy", "createdAt", "isDirect"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "End-to-end encrypted chat message or file attachment",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Message unique identifier"
+        },
+        "channelId": {
+          "type": "string",
+          "description": "Identifier of parent channel"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID of the message sender"
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Sender display name"
+        },
+        "senderPhoto": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Sender avatar URL"
+        },
+        "encryptedText": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Base64 encoded ciphertext encrypted with AES-256-GCM"
+        },
+        "iv": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Initialization vector in base64"
+        },
+        "hasFile": {
+          "type": "boolean",
+          "description": "Whether this message contains a shared file"
+        },
+        "fileAttachment": {
+          "type": "object",
+          "description": "Encrypted file metadata and payload"
+        },
+        "hasVoice": {
+          "type": "boolean",
+          "description": "Whether this message contains an encrypted voice note"
+        },
+        "voiceDuration": {
+          "type": "number",
+          "description": "Duration of voice message in seconds"
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Emoji reactions mapped to arrays of user IDs"
+        },
+        "replyTo": {
+          "type": "object",
+          "description": "Reference metadata of the replied-to message"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "file", "voice", "poll"],
+          "description": "Message category: text, file, voice, or poll"
+        },
+        "poll": {
+          "type": "object",
+          "description": "Interactive poll payload with question, options, and user voting arrays"
+        },
+        "isImportant": {
+          "type": "boolean",
+          "description": "Whether this message or file is flagged as important"
+        },
+        "importantLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Priority or category label for important files and chats"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server timestamp of message creation"
+        }
+      },
+      "required": ["id", "channelId", "senderId", "senderName", "encryptedText", "iv", "createdAt"]
+    },
+    "Call": {
+      "title": "Call",
+      "description": "Real-time voice/video call session with WebRTC SDP offers/answers",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Call unique identifier"
+        },
+        "callerId": {
+          "type": "string",
+          "description": "UID of initiator"
+        },
+        "callerName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Caller display name"
+        },
+        "callerPhoto": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Caller avatar URL"
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "Target receiver UID or 'team-room'"
+        },
+        "channelId": {
+          "type": "string",
+          "description": "Associated channel ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["video", "voice"],
+          "description": "Call media type"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "connected", "ended", "rejected"],
+          "description": "Call lifecycle status"
+        },
+        "offer": {
+          "type": "object",
+          "description": "WebRTC SDP Offer object"
+        },
+        "answer": {
+          "type": "object",
+          "description": "WebRTC SDP Answer object"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Call initiation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Call update timestamp"
+        },
+        "lastHeartbeat": {
+          "type": "string",
+          "description": "Server timestamp of active call heartbeat"
+        }
+      },
+      "required": ["id", "callerId", "callerName", "receiverId", "type", "status", "createdAt"]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate for peer connection signaling",
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "ICE candidate string"
+        },
+        "sdpMid": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "SDP media stream ID"
+        },
+        "sdpMLineIndex": {
+          "type": "number",
+          "description": "Media stream index"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Candidate creation timestamp"
+        }
+      },
+      "required": ["candidate", "createdAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Historical record of completed, missed, or declined voice and video calls",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique call log identifier"
+        },
+        "callerId": {
+          "type": "string",
+          "description": "UID of call initiator"
+        },
+        "callerName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of caller"
+        },
+        "callerPhoto": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Avatar URL of caller"
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "Target UID or 'team-room'"
+        },
+        "receiverName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of recipient or team room"
+        },
+        "receiverPhoto": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Avatar URL of recipient"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["video", "voice"],
+          "description": "Media type of call"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "missed", "rejected"],
+          "description": "Outcome of call session"
+        },
+        "duration": {
+          "type": "number",
+          "description": "Call duration in seconds"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp when call was initiated or logged"
+        }
+      },
+      "required": ["id", "callerId", "callerName", "receiverId", "receiverName", "type", "status", "duration", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time cross-device alert for incoming direct messages, channel mentions, and team notices",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique notification identifier"
+        },
+        "recipientId": {
+          "type": "string",
+          "description": "Target recipient UID or 'all' for channel broadcast"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID of the message sender"
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of sender"
+        },
+        "senderPhoto": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL of sender"
+        },
+        "channelId": {
+          "type": "string",
+          "description": "Target channel or DM conversation identifier"
+        },
+        "channelName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of the channel or DM conversation"
+        },
+        "isDirect": {
+          "type": "boolean",
+          "description": "Whether this notification is for a private 1-on-1 direct message"
+        },
+        "snippet": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Preview text of the incoming message"
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Read status of the notification"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when notification was created"
+        }
+      },
+      "required": ["id", "recipientId", "senderId", "senderName", "channelId", "channelName", "snippet", "createdAt"]
+    },
+    "Typing": {
+      "title": "Typing",
+      "description": "Ephemeral real-time typing status of a user in an active channel",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the actively typing user"
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of the typing user"
+        },
+        "userPhoto": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Avatar URL or photo data of the typing user"
+        },
+        "channelId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Target channel identifier"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of the latest keystroke"
+        }
+      },
+      "required": ["userId", "userName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Real-time presence, user status, display name, and last seen"
+    },
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Team channels and direct chat rooms"
+    },
+    "/channels/{channelId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "End-to-end encrypted chat messages and attached file payloads"
+    },
+    "/channels/{channelId}/typing/{userId}": {
+      "schema": "Typing",
+      "description": "Ephemeral active typing indicator records in a channel"
+    },
+    "/calls/{callId}": {
+      "schema": "Call",
+      "description": "WebRTC voice/video call session metadata and SDP signaling"
+    },
+    "/calls/{callId}/callerCandidates/{candidateId}": {
+      "schema": "IceCandidate",
+      "description": "Caller WebRTC ICE candidates for peer routing"
+    },
+    "/calls/{callId}/receiverCandidates/{candidateId}": {
+      "schema": "IceCandidate",
+      "description": "Receiver WebRTC ICE candidates for peer routing"
+    },
+    "/callLogs/{logId}": {
+      "schema": "CallLog",
+      "description": "Historical logs of team voice and video calls"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Real-time cross-device notifications and pop-ups for incoming messages"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TeamPulse - Encrypted Team Voice, Video & Chat",
+  "description": "Secure team communication platform featuring end-to-end encrypted voice & video calls, AI language translation, real-time presence indicators, encrypted messaging, and file sharing.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
